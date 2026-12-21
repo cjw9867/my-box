@@ -1,1 +1,91 @@
-hello
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#15382f">
+  <title>내 상자 · My Box</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="내 상자 홈"><span class="brand-mark" aria-hidden="true"></span>내 상자</a>
+      <span class="connection" id="connection" data-state="idle" role="status">연결 안 됨</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>기기 간 문자 공유</h1>
+      <p>컴퓨터와 휴대폰에서 이 페이지를 열고 연결번호로 두 기기를 연결하세요.</p>
+    </div>
+
+    <noscript><p class="notice" data-tone="error">이 페이지를 이용하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <div class="workspace">
+      <section class="panel pairing" aria-labelledby="pair-title">
+        <h2 id="pair-title">기기 연결</h2>
+
+        <div id="pair-start">
+          <p>한 기기에서 번호를 만들고 다른 기기에서 그 번호를 입력하세요.</p>
+          <button id="create" class="primary wide" type="button">연결번호 만들기</button>
+
+          <form id="join-form" autocomplete="off">
+            <label for="join-code">상대 기기의 연결번호</label>
+            <div class="join-row">
+              <input id="join-code" type="text" inputmode="numeric" maxlength="12" placeholder="0000 0000 00" spellcheck="false" autocapitalize="off" required>
+              <button id="join" type="submit">연결 요청</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="pair-active" hidden>
+          <p id="pair-instructions"></p>
+          <div id="code-box" class="code-box" hidden>
+            <span class="code-label" id="code-label"></span>
+            <strong id="pair-code"></strong>
+            <div id="code-tools" class="code-tools">
+              <span id="countdown"></span>
+              <button id="copy-code" class="small" type="button">번호 복사</button>
+            </div>
+          </div>
+          <div id="approval" class="actions" hidden>
+            <button id="approve" class="primary" type="button">연결 승인</button>
+            <button id="reject" type="button">거절</button>
+          </div>
+        </div>
+
+        <button id="reset" class="reset wide" type="button" disabled>연결 종료 및 화면 초기화</button>
+      </section>
+
+      <div class="transfer">
+        <section class="panel compose" aria-labelledby="send-title">
+          <h2 id="send-title"><label for="message">문자 보내기</label></h2>
+          <form id="send-form" autocomplete="off">
+            <textarea id="message" rows="5" maxlength="4000" placeholder="연결되면 보낼 문자를 입력할 수 있어요." aria-describedby="message-count" spellcheck="false" disabled></textarea>
+            <div class="compose-footer">
+              <span id="message-count">0 / 4,000</span>
+              <button id="send" class="primary" type="submit" disabled>문자 보내기</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel inbox" aria-labelledby="inbox-title">
+          <h2 id="inbox-title">받은 문자</h2>
+          <p id="empty-inbox" class="empty">받은 문자가 여기에 표시돼요.</p>
+          <ol id="received" class="received" aria-live="polite" aria-relevant="additions" hidden></ol>
+        </section>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <p><strong>공용 컴퓨터에서 사용할 때</strong> 사용을 마치면 연결을 종료하고 탭을 닫으세요. 기기의 악성 프로그램, 클립보드 기록, 다운로드 기록은 이 페이지에서 보호할 수 없어요.</p>
+    </footer>
+  </main>
+</body>
+</html>
